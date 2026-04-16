@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Атестація: Фізика сигналів та напівпровідників (20 хв)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .test-wrapper {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.96);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: #0b2b3b;
+            color: white;
+            padding: 1.2rem 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .header p {
+            margin: 0.3rem 0 0;
+            opacity: 0.8;
+        }
+        .reg-form {
+            padding: 2rem;
+            background: white;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e4663;
+        }
+        input {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 60px;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: #2c7da0;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+        }
+        .btn-start {
+            background: #1e6f5c;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-start:hover {
+            background: #0f5545;
+            transform: scale(0.98);
+        }
+        .test-info {
+            background: #f1f5f9;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #dce3ec;
+            font-weight: 500;
+        }
+        .student-badge {
+            background: #2c7da0;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        .timer {
+            background: #1e2f3e;
+            color: #f8f3e6;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .timer.warning {
+            background: #c44536;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        .progress-area {
+            background: #ffffffcc;
+            padding: 0.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .progress-text {
+            background: #1e4a6b;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.85rem;
+        }
+        .progress-bar-bg {
+            flex: 1;
+            height: 10px;
+            background: #dee2e6;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2c7da0;
+            width: 0%;
+            transition: width 0.2s;
+        }
+        .question-palette {
+            background: #f8fafc;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-height: 130px;
+            overflow-y: auto;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .palette-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 40px;
+            background: #eef2f5;
+            border: 1px solid #cbd5e1;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.05s linear;
+        }
+        .palette-btn.answered {
+            background: #2c7da0;
+            color: white;
+            border-color: #1f5068;
+        }
+        .palette-btn.current {
+            background: #f4a261;
+            border: 3px solid #e76f51;
+            color: #2d1f00;
+            transform: scale(1.02);
+        }
+        .question-card {
+            padding: 1.8rem 2rem;
+        }
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            background: #fefefe;
+            padding: 0.6rem 1rem;
+            border-radius: 28px;
+            line-height: 1.3;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            background: white;
+            border: 1px solid #cfdfed;
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.1s;
+        }
+        .option:hover {
+            background: #eef4ff;
+            transform: translateX(4px);
+        }
+        .option.selected {
+            background: #e1f0fa;
+            border-color: #2c7da0;
+        }
+        .option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2c7da0;
+            cursor: pointer;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            background: #2c3e50;
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button.primary {
+            background: #1e6f5c;
+        }
+        button.warning {
+            background: #bc6c25;
+        }
+        .submit-area {
+            text-align: center;
+            margin: 20px 0 20px;
+        }
+        .report {
+            background: #fef9e6;
+            padding: 1.5rem;
+            border-radius: 32px;
+            margin-top: 20px;
+        }
+        .report-summary {
+            background: white;
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .report-table {
+            max-height: 450px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 24px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #e9ecef;
+            position: sticky;
+            top: 0;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #ccc;
+        }
+        @media (max-width: 650px) {
+            .question-text { font-size: 1.1rem; }
+            .option { padding: 0.5rem 1rem; font-size: 0.85rem; }
+        }
+        .math {
+            font-family: monospace;
+            background: #f0f2f5;
+            padding: 0 4px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="test-wrapper" id="appRoot"></div>
+
+<script>
+    // ---------------------------- 50 ПИТАНЬ (виправлені формули, акцент на вимоги) ---------------------------------
+    const QUESTIONS = [
+        { text: "Який математичний апарат дозволяє подати довільний сигнал як суму гармонік?", options: ["Перетворення Лапласа", "Ряд/перетворення Фур'є", "Вейвлет-перетворення", "Z-перетворення"], correct: 1 },
+        { text: "Теорема Котельникова (Найквіста-Шеннона) стверджує, що частота дискретизації f<sub>д</sub> має бути:", options: ["f<sub>д</sub> > f<sub>max</sub>", "f<sub>д</sub> ≥ 2f<sub>max</sub>", "f<sub>д</sub> = f<sub>max</sub>", "f<sub>д</sub> < f<sub>max</sub>"], correct: 1 },
+        { text: "Рівняння неперервності для густини заряду <i>ρ</i> має вигляд:", options: ["∇·J = -∂ρ/∂t", "∇·J = 0", "∇×E = -∂B/∂t", "∇·D = ρ"], correct: 0 },
+        { text: "Яке з рівнянь Максвелла є узагальненням закону Ампера зі струмом зміщення?", options: ["∇×H = J + ∂D/∂t", "∇·B = 0", "∇×E = -∂B/∂t", "∇·D = ρ"], correct: 0 },
+        { text: "Розподіл Фермі-Дірака f(E) = 1 / [exp((E-μ)/kT)+1] описує:", options: ["Імовірність заповнення енергетичного стану ферміонами", "Розподіл швидкостей молекул", "Інтенсивність випромінювання", "Коливання ґратки"], correct: 0 },
+        { text: "При T → 0 для власного напівпровідника рівень Фермі лежить:", options: ["У валентній зоні", "Посередині забороненої зони", "У зоні провідності", "На рівні домішок"], correct: 1 },
+        { text: "Густина станів у тривимірному кристалі для електронів пропорційна:", options: ["E<sup>1/2</sup>", "E<sup>-1/2</sup>", "const", "E<sup>3/2</sup>"], correct: 0 },
+        { text: "Що таке ефективна маса <i>m*</i> носія заряду в напівпровіднику?", options: ["Маса, що враховує вплив періодичного потенціалу ґратки", "Гравітаційна маса", "Магнітна маса", "Релятивістська маса"], correct: 0 },
+        { text: "Закон діючих мас для невиродженого напівпровідника: <i>n·p</i> = ?", options: ["n<sub>i</sub><sup>2</sup>", "N<sub>c</sub>·N<sub>v</sub>·exp(-E<sub>g</sub>/kT)", "n<sub>i</sub><sup>2</sup>(T)", "Всі варіанти вірні"], correct: 3 },
+        { text: "У p–n переході в стані рівноваги контактна різниця потенціалів (вбудований потенціал) визначається:", options: ["Різницею робіт виходу", "Концентраціями легуючих домішок", "Температурою та шириною забороненої зони", "Усіма переліченими факторами"], correct: 3 },
+        { text: "Ширина області просторового заряду (ОПЗ) p–n переходу збільшується при:", options: ["Збільшенні зворотної напруги", "Збільшенні прямої напруги", "Підвищенні температури", "Зменшенні концентрації легуючих домішок"], correct: 0 },
+        { text: "Дифузійна ємність p–n переходу домінує при:", options: ["Прямому зміщенні", "Зворотному зміщенні", "Великій частоті", "Нульовому зміщенні"], correct: 0 },
+        { text: "Тунельний ефект у напівпровідниках суттєвий для:", options: ["Надтонких p–n переходів (ефект Зенера)", "Високотемпературної рекомбінації", "Фотопровідності", "Дрейфового струму"], correct: 0 },
+        { text: "Рівняння неперервності для електронів у напівпровіднику з урахуванням генерації-рекомбінації:", options: ["∂n/∂t = (1/q)∇·J<sub>n</sub> + G - R", "∇·J<sub>n</sub> = 0", "∂n/∂t = -∇·J<sub>n</sub>", "J<sub>n</sub> = qμ<sub>n</sub>nE + qD<sub>n</sub>∇n"], correct: 0 },
+        { text: "Що описує рівняння Пуассона ∇<sup>2</sup>φ = -ρ/ε в фізиці напівпровідників?", options: ["Зв'язок електричного потенціалу з густиною заряду", "Неперервність струму", "Закон Ома в диференційній формі", "Теплопровідність"], correct: 0 },
+        { text: "Який параметр визначає глибину проникнення електричного поля в напівпровідник (довжина екранування Дебая L<sub>D</sub>)?", options: ["Концентрація носіїв та діелектрична проникність", "Рухливість", "Ширина забороненої зони", "Ефективна маса"], correct: 0 },
+        { text: "Для ідеального контакту метал–напівпровідник (бар'єр Шотткі) висота бар'єру визначається:", options: ["Різницею роботи виходу металу та спорідненістю до електрона напівпровідника", "Тільки температурою", "Концентрацією легуючої домішки", "Рухливістю дірок"], correct: 0 },
+        { text: "Омічний контакт до напівпровідника характеризується:", options: ["Лінійною вольт-амперною характеристикою", "Великим випрямленням", "Ємнісним бар'єром", "Нелінійністю при малих струмах"], correct: 0 },
+        { text: "Хвильова функція електрона в періодичному потенціалі кристалу має вигляд (теорема Блоха):", options: ["ψ<sub>k</sub>(r) = u<sub>k</sub>(r) e<sup>ikr</sup>", "ψ = A sin(kx)", "ψ = e<sup>-αr</sup>", "ψ = const"], correct: 0 },
+        { text: "Рівняння Шредінгера <i>iħ ∂ψ/∂t = Ĥψ</i> є основою:", options: ["Квантової механіки", "Класичної механіки", "Термодинаміки", "Електродинаміки"], correct: 0 },
+        { text: "Співвідношення Ейнштейна для напівпровідників зв'язує:", options: ["D/μ = kT/q", "J = σE", "n·p = n<sub>i</sub><sup>2</sup>", "E = hν"], correct: 0 },
+        { text: "У напівпровіднику n-типу рівень Фермі при підвищенні температури:", options: ["Прямує до середини забороненої зони", "Зміщується до зони провідності", "Зміщується до валентної зони", "Не змінюється"], correct: 0 },
+        { text: "Який механізм розсіювання домінує при кімнатній температурі в легованому кремнії?", options: ["Розсіювання на фононах", "Розсіювання на іонізованих домішках", "Міждолинне розсіювання", "П'єзоелектричне розсіювання"], correct: 0 },
+        { text: "Квантовий вихід фотопровідності — це:", options: ["Кількість електрон-діркових пар на поглинутий фотон", "Відношення струму до потужності", "Енергія фотона", "Час життя носіїв"], correct: 0 },
+        { text: "При прямому зміщенні p–n переходу струм зумовлений:", options: ["Інжекцією неосновних носіїв", "Дрейфом основних носіїв", "Генерацією в ОПЗ", "Тунелюванням"], correct: 0 },
+        { text: "Температурна залежність власної концентрації <i>n<sub>i</sub></i> пропорційна:", options: ["T<sup>3/2</sup> exp(-E<sub>g</sub>/(2kT))", "T<sup>1/2</sup> exp(-E<sub>g</sub>/kT)", "T<sup>2</sup> exp(-E<sub>g</sub>/(kT))", "exp(-E<sub>g</sub>/(2kT))"], correct: 0 },
+        { text: "Енергетична щільність електромагнітного поля (закони Максвелла) виражається через:", options: ["(εE<sup>2</sup>/2 + μH<sup>2</sup>/2)", "E·H", "cB<sup>2</sup>/2", "εμE<sup>2</sup>"], correct: 0 },
+        { text: "Рівняння неперервності для густини ймовірності в квантовій механіці має вигляд:", options: ["∂ρ/∂t + ∇·j = 0", "iħ∂ψ/∂t = Ĥψ", "∇·j = 0", "ρ = |ψ|<sup>2</sup>"], correct: 0 },
+        { text: "Функція Вігнера використовується для:", options: ["Квантово-статистичного опису в фазовому просторі", "Розрахунку густини станів", "Обчислення ефективної маси", "Аналізу зонної структури"], correct: 0 },
+        { text: "Час життя неосновних носіїв τ у напівпровіднику впливає на:", options: ["Статичний коефіцієнт передачі струму транзистора", "Рухливість", "Ширину забороненої зони", "Діелектричну проникність"], correct: 0 },
+        { text: "Гранична частота p–n переходу обмежена:", options: ["Часом прольоту та ємнісними ефектами", "Рекомбінацією", "Польовою емісією", "Ударною іонізацією"], correct: 0 },
+        { text: "У надлишкових носіях зарядів спад концентрації після імпульсного збудження описується:", options: ["Експонентою з постійною часу τ", "Гіперболою", "Степеневою функцією", "Синусоїдою"], correct: 0 },
+        { text: "Дрейфова швидкість носіїв у сильному електричному полі насичується через:", options: ["Оптичне фононне розсіювання", "Збільшення температури ґратки", "Іонізацію домішок", "Ефект Холла"], correct: 0 },
+        { text: "Для p–n переходу на основі GaAs основний механізм рекомбінації при прямому струмі:", options: ["Випромінювальна рекомбінація", "Оже-рекомбінація", "Рекомбінація через пастки", "Міжзонне тунелювання"], correct: 0 },
+        { text: "Розподіл Больцмана є наближенням розподілу Фермі-Дірака, коли:", options: ["E - μ >> kT", "E - μ << -kT", "T → 0", "μ → 0"], correct: 0 },
+        { text: "Паразитна ємність p–n переходу залежить від площі та ширини ОПЗ, яка збільшується при:", options: ["Зворотній напрузі", "Прямій напрузі", "Освітленні", "Нагріванні"], correct: 0 },
+        { text: "Рівняння неперервності для густини енергії електромагнітного поля виражає теорему:", options: ["Умова-Пойнтінга", "Гауса", "Стокса", "Остроградського"], correct: 0 },
+        { text: "Квантування енергії в потенціальній ямі призводить до:", options: ["Дискретних енергетичних рівнів", "Супільного спектра", "Розширення рівнів", "Тунелювання"], correct: 0 },
+        { text: "Що таке спін-орбітальна взаємодія у зонній теорії?", options: ["Розщеплення валентної зони", "Звуження забороненої зони", "Збільшення рухливості", "Утворення екситонів"], correct: 0 },
+        { text: "Для сигналу <i>s(t) = A·rect(t/T)</i> його спектр містить:", options: ["Функцію sinc(ω)", "Дельта-функцію", "Постійну складову", "Гармоніки вищих порядків"], correct: 0 },
+        { text: "Кореляційна функція сигналу характеризує:", options: ["Ступінь зв'язку між значеннями сигналу в різні моменти", "Енергію", "Середню потужність", "Пікове значення"], correct: 0 },
+        { text: "Що визначає функція Гріна в рівнянні неперервності?", options: ["Відгук системи на точкове джерело", "Розподіл густини струму", "Потенціал електричного поля", "Коливання ґратки"], correct: 0 },
+        { text: "Флуктуаційно-дисипаційна теорема зв'язує:", options: ["Термодинамічні флуктуації та дисипативні властивості", "Струм та напругу", "Температуру та опір", "Ентропію та енергію"], correct: 0 },
+        { text: "У контакті метал-напівпровідник p-типу з більшою роботою виходу металу формується:", options: ["Бар'єр Шотткі для дірок (обіднюючий шар)", "Омічний контакт", "Інверсний шар", "Тунельно-тонкий бар'єр"], correct: 0 },
+        { text: "Густина струму дрейфу та дифузії разом описується виразом:", options: ["J = qμnE + qD∇n", "J = σE", "J = qnv<sub>d</sub>", "I = V/R"], correct: 0 },
+        { text: "Статистика Саа-Шоклі-Ріда (рекомбінація через пастки) залежить від:", options: ["Енергетичного рівня пастки в забороненій зоні", "Тільки від температури", "Ефективної маси", "Кристалічної орієнтації"], correct: 0 },
+        { text: "У тонкому p–n переході при великій зворотній напрузі може виникати:", options: ["Пробій Зенера (тунельний)", "Лавинний пробій", "Тепловий пробій", "Усі три типи"], correct: 3 },
+        { text: "Рівняння дрейфу-дифузії разом із рівнянням Пуассона утворюють систему для моделювання:", options: ["Напівпровідникових приладів", "Вакуумних ламп", "Надпровідників", "Діелектриків"], correct: 0 },
+        { text: "Час Максвелла τ<sub>M</sub> = ε/σ — це час, за який:", options: ["Релаксує об'ємний заряд у напівпровіднику", "Дифундує носій на довжину Дебая", "Встановлюється теплова рівновага", "Проходить фотон"], correct: 0 },
+        { text: "Закон Вагнера-Меєра-Ніцеля описує:", options: ["Струм обмежений просторовим зарядом", "Рекомбінацію через домішки", "Тунельний ефект у гетеропереходах", "Ефект Ганна"], correct: 0 }
+    ];
+    if (QUESTIONS.length !== 50) console.warn("Кількість питань:", QUESTIONS.length);
+
+    // Глобальні змінні
+    let student = { lastName: "", firstName: "", group: "" };
+    let userAnswers = new Array(50).fill(null);
+    let currentIndex = 0;
+    let testActive = false;
+    let timeLeft = 20 * 60;        // 20 хвилин (додано 5 хв)
+    let timerInterval = null;
+    let testSubmitted = false;
+    let appContainer = document.getElementById("appRoot");
+
+    function formatTime(sec) {
+        let mins = Math.floor(sec / 60);
+        let remainSec = sec % 60;
+        return `${mins.toString().padStart(2,'0')}:${remainSec.toString().padStart(2,'0')}`;
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function startTimer() {
+        if (timerInterval) stopTimer();
+        timerInterval = setInterval(() => {
+            if (!testActive || testSubmitted) return;
+            if (timeLeft <= 1) {
+                timeLeft = 0;
+                if (timerInterval) clearInterval(timerInterval);
+                if (!testSubmitted) {
+                    alert("⏰ Час вичерпано! Тест завершується автоматично.");
+                    submitTest();
+                }
+            } else {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 60) {
+                    const timerEl = document.querySelector(".timer");
+                    if (timerEl) timerEl.classList.add("warning");
+                }
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const timerSpan = document.getElementById("timerValue");
+        if (timerSpan) timerSpan.innerText = formatTime(timeLeft);
+    }
+
+    function submitTest() {
+        if (testSubmitted) return;
+        testSubmitted = true;
+        testActive = false;
+        stopTimer();
+
+        let correctCount = 0;
+        const responses = [];
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const ansIdx = userAnswers[i];
+            const isCorrect = (ansIdx !== null && ansIdx === QUESTIONS[i].correct);
+            if (isCorrect) correctCount++;
+            let answerText = (ansIdx !== null) ? QUESTIONS[i].options[ansIdx] : "Немає відповіді";
+            responses.push({ num: i+1, text: QUESTIONS[i].text, userAnswer: answerText });
+        }
+        const percent = Math.round((correctCount / 50) * 100);
+        let rowsHtml = "";
+        responses.forEach(r => {
+            rowsHtml += `<tr><td style="width: 50px;">${r.num}</td><td>${r.text}</td><td>${r.userAnswer}</td></tr>`;
+        });
+        const reportHtml = `
+            <div class="card">
+                <div class="header"><h1>📋 ЗВІТ АТЕСТАЦІЇ</h1><p>Фізика сигналів та напівпровідників</p></div>
+                <div class="report">
+                    <div class="report-summary">
+                        <strong>${student.lastName} ${student.firstName}</strong>, група ${student.group}<br>
+                        ✅ Правильних відповідей: ${correctCount} з 50 (${percent}%)<br>
+                        ⏱️ Час завершення: ${new Date().toLocaleTimeString()}<br>
+                        <em>Правильні відповіді не відображаються згідно умов атестації.</em>
+                    </div>
+                    <div class="report-table">
+                        <table><thead><tr><th>№</th><th>Питання</th><th>Ваша відповідь</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+                    </div>
+                    <button id="restartExamBtn" style="background:#2c7da0; margin-top:20px;">🔁 Пройти тест заново</button>
+                </div>
+            </div>
+        `;
+        appContainer.innerHTML = reportHtml;
+        document.getElementById("restartExamBtn")?.addEventListener("click", () => location.reload());
+    }
+
+    function renderTest() {
+        if (testSubmitted) return;
+        const q = QUESTIONS[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const percentProgress = (answeredCount / 50) * 100;
+
+        let paletteHtml = '<div class="question-palette">';
+        for (let i = 0; i < 50; i++) {
+            let cls = "palette-btn";
+            if (userAnswers[i] !== null) cls += " answered";
+            if (i === currentIndex) cls += " current";
+            paletteHtml += `<button class="${cls}" data-idx="${i}">${i+1}</button>`;
+        }
+        paletteHtml += "</div>";
+
+        let optionsHtml = `<div class="options-list">`;
+        q.options.forEach((opt, idx) => {
+            const isChecked = (selected === idx);
+            const selClass = isChecked ? "selected" : "";
+            optionsHtml += `
+                <div class="option ${selClass}" data-opt="${idx}">
+                    <input type="radio" name="q" value="${idx}" id="opt_${idx}" ${isChecked ? "checked" : ""}>
+                    <label for="opt_${idx}" style="flex:1; cursor:pointer;">${opt}</label>
+                </div>
+            `;
+        });
+        optionsHtml += `</div>`;
+
+        const fullHtml = `
+            <div class="card">
+                <div class="header"><h1>⚛️ Фізика сигналів та напівпровідників</h1><p>Атестаційний модуль (50 питань, 20 хв)</p></div>
+                <div class="test-info">
+                    <span class="student-badge">📌 ${student.lastName} ${student.firstName} | ${student.group}</span>
+                    <div class="timer">⏱️ <span id="timerValue">${formatTime(timeLeft)}</span></div>
+                </div>
+                <div class="progress-area">
+                    <span class="progress-text">Питання ${currentIndex+1}/50</span>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: ${percentProgress}%;"></div></div>
+                    <span class="progress-text">✅ ${answeredCount} відповідей</span>
+                </div>
+                ${paletteHtml}
+                <div class="question-card">
+                    <div class="question-text">${currentIndex+1}. ${q.text}</div>
+                    ${optionsHtml}
+                    <div class="nav-buttons">
+                        <button id="prevBtn" ${currentIndex===0 ? "disabled" : ""}>◀ Попереднє</button>
+                        <button id="nextBtn">${currentIndex===49 ? "Завершити ▶" : "Наступне ▶"}</button>
+                    </div>
+                    <div class="submit-area"><button id="forceSubmitBtn" class="warning">📑 Завершити тест і сформувати звіт</button></div>
+                </div>
+            </div>
+        `;
+        appContainer.innerHTML = fullHtml;
+
+        // Події
+        document.querySelectorAll(".palette-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const idx = parseInt(btn.dataset.idx);
+                if (!isNaN(idx)) { currentIndex = idx; renderTest(); }
+            });
+        });
+        document.querySelectorAll(".option").forEach(optDiv => {
+            optDiv.addEventListener("click", (e) => {
+                const radio = optDiv.querySelector("input");
+                if (radio && !radio.checked) {
+                    radio.checked = true;
+                    const val = parseInt(radio.value);
+                    userAnswers[currentIndex] = val;
+                    renderTest();
+                }
+            });
+        });
+        document.querySelectorAll("input[name='q']").forEach(radio => {
+            radio.addEventListener("change", (e) => {
+                const val = parseInt(e.target.value);
+                userAnswers[currentIndex] = val;
+                renderTest();
+            });
+        });
+        document.getElementById("prevBtn")?.addEventListener("click", () => { if(currentIndex>0){currentIndex--; renderTest();} });
+        document.getElementById("nextBtn")?.addEventListener("click", () => {
+            if (currentIndex < 49) { currentIndex++; renderTest(); }
+            else {
+                if (userAnswers.some(a=>a===null)) {
+                    if(confirm(`Увага! Відповіді дані не на всі питання (${userAnswers.filter(a=>a!==null).length}/50). Завершити?`)) submitTest();
+                } else submitTest();
+            }
+        });
+        document.getElementById("forceSubmitBtn")?.addEventListener("click", () => {
+            if(confirm("Завершити тест достроково? Відповіді будуть зафіксовані.")) submitTest();
+        });
+        updateTimerDisplay();
+    }
+
+    function showRegistration() {
+        appContainer.innerHTML = `
+            <div class="card">
+                <div class="header"><h1>📝 Атестація з фізики</h1><p>Фізика сигналів. Напівпровідники</p></div>
+                <div class="reg-form">
+                    <div class="form-group"><label>Прізвище</label><input type="text" id="lastName" placeholder="Іваненко"></div>
+                    <div class="form-group"><label>Ім'я</label><input type="text" id="firstName" placeholder="Петро"></div>
+                    <div class="form-group"><label>Група</label><input type="text" id="group" placeholder="Ф-31"></div>
+                    <button id="startTestBtn" class="btn-start">🚀 Розпочати тест (20 хвилин)</button>
+                    <p style="font-size:0.8rem; margin-top:1rem; text-align:center;">Після старту таймер зворотнього відліку не зупиняється.<br>У звіті не відображаються правильні відповіді.</p>
+                </div>
+            </div>
+        `;
+        document.getElementById("startTestBtn")?.addEventListener("click", () => {
+            const lastName = document.getElementById("lastName").value.trim();
+            const firstName = document.getElementById("firstName").value.trim();
+            const group = document.getElementById("group").value.trim();
+            if (!lastName || !firstName || !group) {
+                alert("Будь ласка, заповніть усі поля (прізвище, ім'я, група).");
+                return;
+            }
+            student = { lastName, firstName, group };
+            userAnswers = new Array(50).fill(null);
+            currentIndex = 0;
+            testSubmitted = false;
+            testActive = true;
+            timeLeft = 20 * 60;    // 20 хвилин
+            startTimer();
+            renderTest();
+        });
+    }
+
+    showRegistration();
+</script>
+</body>
+</html>
